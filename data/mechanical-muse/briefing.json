@@ -1,0 +1,880 @@
+{
+  "schema": "alignment.briefing/1",
+  "generated_at": "2026-12-12T13:03:24Z",
+  "project": {
+    "name": "Mechanical Muse",
+    "summary": "A standalone engine for writing long fiction with language models, built around a manuscript rather than a chat. You shape a style once (training), reuse it across works, then read and grow a story in a web-novel reader (inference). Built to SPEC v1.0; runs locally against DeepSeek.\n",
+    "status": "active",
+    "profile": "service",
+    "traits": [
+      "persistent-data",
+      "entity-lifecycle"
+    ],
+    "standard": "1.2",
+    "tracker": {
+      "project": "MUSE",
+      "url": "https://holonarchic.atlassian.net/jira/software/projects/MUSE/boards/2",
+      "fetched_at": "2026-12-12T13:03:11Z"
+    }
+  },
+  "commands": {
+    "install": "npm install",
+    "test": "npm test",
+    "typecheck": "npm run typecheck",
+    "serve": "npm run muse -- serve",
+    "help": "npm run muse -- help"
+  },
+  "services": [
+    {
+      "id": "jira",
+      "kind": "tracker",
+      "purpose": "Specs and implementation history",
+      "provider": "Atlassian",
+      "product": null,
+      "links": {
+        "console": "https://holonarchic.atlassian.net/jira/software/projects/MUSE/boards/2"
+      },
+      "secret_ref": null,
+      "health": {
+        "state": "stable",
+        "detail": "5 of 5 checks ok (All Systems Operational, 84 ms)",
+        "last_at": "2026-12-19T14:59:05Z",
+        "recent": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      }
+    },
+    {
+      "id": "github",
+      "kind": "source-control",
+      "purpose": "Repository",
+      "provider": "GitHub",
+      "product": null,
+      "links": {
+        "console": "https://github.com/holonarchic/mechanical-muse"
+      },
+      "secret_ref": null,
+      "health": {
+        "state": "stable",
+        "detail": "5 of 5 checks ok (All Systems Operational, 88 ms)",
+        "last_at": "2026-12-19T14:59:05Z",
+        "recent": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      }
+    },
+    {
+      "id": "deepseek",
+      "kind": "ai",
+      "purpose": "Model API for every agent: scene-setter, writer, evaluator",
+      "provider": "DeepSeek",
+      "product": null,
+      "links": {},
+      "secret_ref": "env:DEEPSEEK_API_KEY (repo .env)",
+      "health": {
+        "state": "stable",
+        "detail": "5 of 5 checks ok (HTTP 401, 399 ms)",
+        "last_at": "2026-12-19T14:59:06Z",
+        "recent": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      }
+    }
+  ],
+  "audit": {
+    "counts": {
+      "pass": 12,
+      "pending": 5
+    },
+    "items": [
+      {
+        "num": 1,
+        "name": "Manifest valid",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "num": 2,
+        "name": "README front door",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "num": 3,
+        "name": "Services well-formed",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "num": 4,
+        "name": "No secrets",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "num": 5,
+        "name": "Required diagrams present",
+        "status": "pass",
+        "detail": "➖ deployment: exempt (Runs only on this computer (127.0.0.1); no deployment target)"
+      },
+      {
+        "num": 6,
+        "name": "Diagram status",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "num": 7,
+        "name": "Diagram currency",
+        "status": "pass",
+        "detail": "✅ context: current as of 0c5a379"
+      },
+      {
+        "num": 8,
+        "name": "Services depicted",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "num": 9,
+        "name": "Jira reachable",
+        "status": "pending",
+        "detail": "check through the tracker connector"
+      },
+      {
+        "num": 10,
+        "name": "Epic template",
+        "status": "pending",
+        "detail": "check through the tracker connector"
+      },
+      {
+        "num": 11,
+        "name": "Hierarchy",
+        "status": "pending",
+        "detail": "check through the tracker connector"
+      },
+      {
+        "num": 12,
+        "name": "Implementation record",
+        "status": "pending",
+        "detail": "check through the tracker connector"
+      },
+      {
+        "num": 13,
+        "name": "Exemption reasons",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "num": 14,
+        "name": "Project summary",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "num": 15,
+        "name": "Health declared",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "num": 16,
+        "name": "Services stable",
+        "status": "pass",
+        "detail": "✅ jira: 5 of 5 checks ok (All Systems Operational, 264 ms)"
+      },
+      {
+        "num": 17,
+        "name": "Milestones",
+        "status": "pending",
+        "detail": "check through the tracker connector"
+      }
+    ]
+  },
+  "model": {
+    "diagrams": [
+      {
+        "id": "containers",
+        "state": "current",
+        "drawn_at": "0c5a3794a6b1438ccc8bf8c735fc6573ff8e370d",
+        "depicts": [
+          "deepseek"
+        ],
+        "required": true,
+        "note": null,
+        "source": "docs/diagrams/containers.d2",
+        "svg": "docs/diagrams/containers.svg"
+      },
+      {
+        "id": "context",
+        "state": "current",
+        "drawn_at": "0c5a3794a6b1438ccc8bf8c735fc6573ff8e370d",
+        "depicts": [
+          "deepseek",
+          "github",
+          "jira"
+        ],
+        "required": true,
+        "note": null,
+        "source": "docs/diagrams/context.d2",
+        "svg": "docs/diagrams/context.svg"
+      },
+      {
+        "id": "data-model",
+        "state": "current",
+        "drawn_at": "0c5a3794a6b1438ccc8bf8c735fc6573ff8e370d",
+        "depicts": [],
+        "required": true,
+        "note": null,
+        "source": "docs/diagrams/data-model.d2",
+        "svg": "docs/diagrams/data-model.svg"
+      },
+      {
+        "id": "sequence-automatic-training",
+        "state": "current",
+        "drawn_at": "0c5a3794a6b1438ccc8bf8c735fc6573ff8e370d",
+        "depicts": [
+          "deepseek"
+        ],
+        "required": true,
+        "note": null,
+        "source": "docs/diagrams/sequence-automatic-training.d2",
+        "svg": "docs/diagrams/sequence-automatic-training.svg"
+      },
+      {
+        "id": "sequence-reader-continue",
+        "state": "current",
+        "drawn_at": "0c5a3794a6b1438ccc8bf8c735fc6573ff8e370d",
+        "depicts": [
+          "deepseek"
+        ],
+        "required": true,
+        "note": null,
+        "source": "docs/diagrams/sequence-reader-continue.d2",
+        "svg": "docs/diagrams/sequence-reader-continue.svg"
+      },
+      {
+        "id": "sequence-steered-training",
+        "state": "current",
+        "drawn_at": "0c5a3794a6b1438ccc8bf8c735fc6573ff8e370d",
+        "depicts": [
+          "deepseek"
+        ],
+        "required": true,
+        "note": null,
+        "source": "docs/diagrams/sequence-steered-training.d2",
+        "svg": "docs/diagrams/sequence-steered-training.svg"
+      },
+      {
+        "id": "state-round",
+        "state": "current",
+        "drawn_at": "0c5a3794a6b1438ccc8bf8c735fc6573ff8e370d",
+        "depicts": [],
+        "required": true,
+        "note": null,
+        "source": "docs/diagrams/state-round.d2",
+        "svg": "docs/diagrams/state-round.svg"
+      }
+    ]
+  },
+  "track": {
+    "has_tracker": true,
+    "epics": [
+      {
+        "id": "MUSE-3",
+        "type": "epic",
+        "title": "Stage 1: steered training trial",
+        "status": "doing",
+        "status_name": "In Progress",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-3",
+        "updated": "2026-12-12T04:14:35.160-0500",
+        "resolved": null,
+        "blocked": false,
+        "milestones": [
+          "Pre-release"
+        ],
+        "labels": [],
+        "counts": {
+          "todo": 8,
+          "doing": 0,
+          "done": 2
+        }
+      },
+      {
+        "id": "MUSE-4",
+        "type": "epic",
+        "title": "Stage 2: automatic training",
+        "status": "doing",
+        "status_name": "In Progress",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-4",
+        "updated": "2026-12-12T04:14:36.613-0500",
+        "resolved": null,
+        "blocked": false,
+        "milestones": [
+          "Pre-release"
+        ],
+        "labels": [],
+        "counts": {
+          "todo": 1,
+          "doing": 0,
+          "done": 4
+        }
+      },
+      {
+        "id": "MUSE-5",
+        "type": "epic",
+        "title": "Stage 3: reader",
+        "status": "doing",
+        "status_name": "In Progress",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-5",
+        "updated": "2026-12-12T04:14:37.843-0500",
+        "resolved": null,
+        "blocked": false,
+        "milestones": [
+          "Pre-release"
+        ],
+        "labels": [],
+        "counts": {
+          "todo": 3,
+          "doing": 0,
+          "done": 1
+        }
+      },
+      {
+        "id": "MUSE-6",
+        "type": "epic",
+        "title": "Stage 4: library management",
+        "status": "doing",
+        "status_name": "In Progress",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-6",
+        "updated": "2026-12-12T04:14:39.071-0500",
+        "resolved": null,
+        "blocked": false,
+        "milestones": [
+          "Pre-release"
+        ],
+        "labels": [],
+        "counts": {
+          "todo": 1,
+          "doing": 0,
+          "done": 1
+        }
+      },
+      {
+        "id": "MUSE-7",
+        "type": "epic",
+        "title": "GOAL test: pilot and test runs",
+        "status": "todo",
+        "status_name": "To Do",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-7",
+        "updated": "2026-12-12T04:14:40.322-0500",
+        "resolved": null,
+        "blocked": false,
+        "milestones": [
+          "Pre-release"
+        ],
+        "labels": [],
+        "counts": {
+          "todo": 4,
+          "doing": 0,
+          "done": 0
+        }
+      },
+      {
+        "id": "MUSE-1",
+        "type": "epic",
+        "title": "Prototype and judge tests (v0.1–v0.2)",
+        "status": "done",
+        "status_name": "Done",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-1",
+        "updated": "2026-12-11T07:04:50.335-0500",
+        "resolved": "2026-12-11T07:04:50.307-0500",
+        "blocked": false,
+        "milestones": [],
+        "labels": [],
+        "counts": {
+          "todo": 0,
+          "doing": 0,
+          "done": 8
+        }
+      },
+      {
+        "id": "MUSE-2",
+        "type": "epic",
+        "title": "Engine overhaul to SPEC v1.0",
+        "status": "done",
+        "status_name": "Done",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-2",
+        "updated": "2026-12-11T07:04:51.398-0500",
+        "resolved": "2026-12-11T07:04:51.383-0500",
+        "blocked": false,
+        "milestones": [],
+        "labels": [],
+        "counts": {
+          "todo": 0,
+          "doing": 0,
+          "done": 2
+        }
+      },
+      {
+        "id": "MUSE-8",
+        "type": "epic",
+        "title": "Project alignment",
+        "status": "done",
+        "status_name": "Done",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-8",
+        "updated": "2026-12-11T07:04:52.323-0500",
+        "resolved": "2026-12-11T07:04:52.317-0500",
+        "blocked": false,
+        "milestones": [],
+        "labels": [],
+        "counts": {
+          "todo": 0,
+          "doing": 0,
+          "done": 4
+        }
+      }
+    ],
+    "roadmap": [
+      {
+        "name": "Pre-release",
+        "due": null,
+        "released": false,
+        "url": "https://holonarchic.atlassian.net/projects/MUSE/versions/10000",
+        "epics": [
+          "MUSE-3",
+          "MUSE-4",
+          "MUSE-5",
+          "MUSE-6",
+          "MUSE-7"
+        ],
+        "counts": {
+          "todo": 17,
+          "doing": 0,
+          "done": 8
+        }
+      }
+    ],
+    "unscheduled": []
+  },
+  "plan": {
+    "doing": [],
+    "recently_done": [
+      {
+        "id": "MUSE-47",
+        "type": "task",
+        "title": "Create the Mechanical Muse (MUSE) Jira project and backfill it",
+        "status": "done",
+        "status_name": "Done",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-47",
+        "updated": "2026-12-11T07:04:39.344-0500",
+        "resolved": "2026-12-11T07:04:39.329-0500",
+        "blocked": false
+      },
+      {
+        "id": "MUSE-46",
+        "type": "task",
+        "title": "Point the repo at its new home, holonarchic/mechanical-muse",
+        "status": "done",
+        "status_name": "Done",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-46",
+        "updated": "2026-12-11T07:04:38.369-0500",
+        "resolved": "2026-12-11T07:04:38.359-0500",
+        "blocked": false
+      },
+      {
+        "id": "MUSE-45",
+        "type": "task",
+        "title": "Draw the required diagrams from the code",
+        "status": "done",
+        "status_name": "Done",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-45",
+        "updated": "2026-12-11T07:04:37.536-0500",
+        "resolved": "2026-12-11T07:04:37.527-0500",
+        "blocked": false
+      },
+      {
+        "id": "MUSE-44",
+        "type": "task",
+        "title": "Adopt the Project Alignment Standard: manifest, diagram placeholders, README links",
+        "status": "done",
+        "status_name": "Done",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-44",
+        "updated": "2026-12-11T07:04:36.606-0500",
+        "resolved": "2026-12-11T07:04:36.591-0500",
+        "blocked": false
+      },
+      {
+        "id": "MUSE-38",
+        "type": "story",
+        "title": "Library page: create, edit, copy and archive profiles, references and works",
+        "status": "done",
+        "status_name": "Done",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-38",
+        "updated": "2026-12-11T07:04:35.629-0500",
+        "resolved": "2026-12-11T07:04:35.620-0500",
+        "blocked": false
+      },
+      {
+        "id": "MUSE-34",
+        "type": "story",
+        "title": "Reader: Continue, Retry, Keep, Revise, Edit, story state, forks, write a chapter",
+        "status": "done",
+        "status_name": "Done",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-34",
+        "updated": "2026-12-11T07:04:34.529-0500",
+        "resolved": "2026-12-11T07:04:34.520-0500",
+        "blocked": false
+      },
+      {
+        "id": "MUSE-32",
+        "type": "story",
+        "title": "Recompare: judge a finished round again with the current comparer",
+        "status": "done",
+        "status_name": "Done",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-32",
+        "updated": "2026-12-11T07:04:33.552-0500",
+        "resolved": "2026-12-11T07:04:33.525-0500",
+        "blocked": false
+      },
+      {
+        "id": "MUSE-31",
+        "type": "task",
+        "title": "Stop judges' answer formats from suggesting the verdict",
+        "status": "done",
+        "status_name": "Done",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-31",
+        "updated": "2026-12-11T07:04:32.562-0500",
+        "resolved": "2026-12-11T07:04:32.552-0500",
+        "blocked": false
+      },
+      {
+        "id": "MUSE-30",
+        "type": "story",
+        "title": "Resume a round that a limit or stop left open",
+        "status": "done",
+        "status_name": "Done",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-30",
+        "updated": "2026-12-11T07:04:31.763-0500",
+        "resolved": "2026-12-11T07:04:31.758-0500",
+        "blocked": false
+      },
+      {
+        "id": "MUSE-29",
+        "type": "story",
+        "title": "Evaluator trains alone: term check, glossary, held-back check, pruning",
+        "status": "done",
+        "status_name": "Done",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-29",
+        "updated": "2026-12-11T07:04:30.941-0500",
+        "resolved": "2026-12-11T07:04:30.926-0500",
+        "blocked": false
+      }
+    ],
+    "recently_done_days": 14,
+    "next": [
+      {
+        "id": "MUSE-21",
+        "type": "task",
+        "title": "Approve the stage 1 plan, confirm DeepSeek prices and set the $2 budget",
+        "status": "todo",
+        "status_name": "To Do",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-21",
+        "updated": "2026-12-11T07:01:01.536-0500",
+        "resolved": null,
+        "blocked": false
+      },
+      {
+        "id": "MUSE-22",
+        "type": "task",
+        "title": "Set up the library for stage 1 (free)",
+        "status": "todo",
+        "status_name": "To Do",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-22",
+        "updated": "2026-12-11T07:01:02.716-0500",
+        "resolved": null,
+        "blocked": false
+      },
+      {
+        "id": "MUSE-23",
+        "type": "story",
+        "title": "Step 1: scene-setter writes practice and held-back prompts",
+        "status": "todo",
+        "status_name": "To Do",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-23",
+        "updated": "2026-12-11T07:01:03.873-0500",
+        "resolved": null,
+        "blocked": false
+      },
+      {
+        "id": "MUSE-24",
+        "type": "story",
+        "title": "Step 2: five steered training rounds",
+        "status": "todo",
+        "status_name": "To Do",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-24",
+        "updated": "2026-12-11T07:01:05.282-0500",
+        "resolved": null,
+        "blocked": false
+      },
+      {
+        "id": "MUSE-25",
+        "type": "task",
+        "title": "Make sure some items carry examples or excerpts before the four-way test",
+        "status": "todo",
+        "status_name": "To Do",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-25",
+        "updated": "2026-12-11T07:01:06.368-0500",
+        "resolved": null,
+        "blocked": false
+      }
+    ],
+    "commits": [
+      {
+        "sha": "062eb4a",
+        "date": "2026-12-12",
+        "subject": "Move the alignment manifest to standard 1.2"
+      },
+      {
+        "sha": "73412e3",
+        "date": "2026-12-12",
+        "subject": "Move the diagrams to D2 sources (Project Alignment Standard 1.1)"
+      },
+      {
+        "sha": "0c5a379",
+        "date": "2026-12-11",
+        "subject": "Link the Mechanical Muse (MUSE) Jira project on holonarchic.atlassian.net"
+      },
+      {
+        "sha": "41abbf9",
+        "date": "2026-12-11",
+        "subject": "Point the GitHub service at the repository's new home, holonarchic/mechanical-muse"
+      },
+      {
+        "sha": "1e87607",
+        "date": "2026-12-11",
+        "subject": "Draw the alignment diagrams from the code"
+      },
+      {
+        "sha": "b190c9f",
+        "date": "2026-12-10",
+        "subject": "Add recompare to judge a finished round again with the current comparer"
+      },
+      {
+        "sha": "1dfb625",
+        "date": "2026-12-10",
+        "subject": "Adopt the Project Alignment Standard: manifest, diagram placeholders, README links"
+      },
+      {
+        "sha": "5b66ea7",
+        "date": "2026-12-09",
+        "subject": "Stop judges' answer formats from suggesting the verdict"
+      }
+    ],
+    "decisions": [
+      {
+        "date": "2026-12-12",
+        "text": "Plan in docs/PLAN-stage-1.md: ~55 calls, est. $0.29–0.57, budget cap $2",
+        "source": "MUSE-3",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-3",
+        "title": "Stage 1: steered training trial"
+      },
+      {
+        "date": "2026-12-12",
+        "text": "Steered training is built first (SPEC.md §13)",
+        "source": "MUSE-3",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-3",
+        "title": "Stage 1: steered training trial"
+      },
+      {
+        "date": "2026-12-12",
+        "text": "Every paid step needs the user's approval",
+        "source": "MUSE-3",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-3",
+        "title": "Stage 1: steered training trial"
+      },
+      {
+        "date": "2026-12-12",
+        "text": "Rules are judged by effect, with a glossary; faults must recur; edits are small (SPEC.md §13)",
+        "source": "MUSE-4",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-4",
+        "title": "Stage 2: automatic training"
+      },
+      {
+        "date": "2026-12-12",
+        "text": "Judges' answer formats must not suggest the verdict",
+        "source": "MUSE-4",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-4",
+        "title": "Stage 2: automatic training"
+      },
+      {
+        "date": "2026-12-12",
+        "text": "Nothing blocks reading; serious contradictions are flagged, not auto-fixed",
+        "source": "MUSE-5",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-5",
+        "title": "Stage 3: reader"
+      },
+      {
+        "date": "2026-12-12",
+        "text": "No rolling summary; story state is replaced, not appended (SPEC.md §7)",
+        "source": "MUSE-5",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-5",
+        "title": "Stage 3: reader"
+      },
+      {
+        "date": "2026-12-12",
+        "text": "Few extras: no trigger odds, recursion or toggles (SPEC.md §13)",
+        "source": "MUSE-6",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-6",
+        "title": "Stage 4: library management"
+      },
+      {
+        "date": "2026-12-12",
+        "text": "Chapter 1 is the benchmark; training uses chapters 2–5 only",
+        "source": "MUSE-7",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-7",
+        "title": "GOAL test: pilot and test runs"
+      },
+      {
+        "date": "2026-12-12",
+        "text": "Starting profiles are recorded and frozen per test",
+        "source": "MUSE-7",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-7",
+        "title": "GOAL test: pilot and test runs"
+      },
+      {
+        "date": "2026-12-12",
+        "text": "Depends on stages 1 and 2, and \"write a chapter\" from stage 3",
+        "source": "MUSE-7",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-7",
+        "title": "GOAL test: pilot and test runs"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "dsh prototype retired; git tag dsh-prototype keeps it (SPEC v0.1, SPEC v0.2)",
+        "source": "MUSE-1",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-1",
+        "title": "Prototype and judge tests (v0.1–v0.2)"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Flash failed judge test 2 (69%, needed 80%), so the user judges the final test (SPEC.md §13)",
+        "source": "MUSE-1",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-1",
+        "title": "Prototype and judge tests (v0.1–v0.2)"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "See SPEC.md §13 (the design reasoning table). Key ones: training and inference are separate; profiles inherit freely; reference hidden from the writer by default; a fixed context model.",
+        "source": "MUSE-2",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-2",
+        "title": "Engine overhaul to SPEC v1.0"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Remaining hand edits found 2026-12-11: the outline, a reference after adding, and scene order (see MUSE-39)",
+        "source": "MUSE-6",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-6",
+        "title": "Stage 4: library management"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "The DeepSeek API key stays a hand edit in .env: it is a secret, never shown by the app (decided by the user, 2026-12-11)",
+        "source": "MUSE-6",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-6",
+        "title": "Stage 4: library management"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Source of truth runs Jira (specs) → code → diagrams; minimise layers",
+        "source": "MUSE-8",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-8",
+        "title": "Project alignment"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Deployment diagram exempt: runs only on 127.0.0.1",
+        "source": "MUSE-8",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-8",
+        "title": "Project alignment"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "One Jira project per repo: Mechanical Muse (MUSE)",
+        "source": "MUSE-8",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-8",
+        "title": "Project alignment"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "passed 2026-12-08. A coherent 987-word scene that hit all four planned beats, on the old prototype. Source: GOAL.md stages table and docs/HANDOFF-2026-12-08.md.",
+        "source": "MUSE-14",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-14",
+        "title": "Plumbing: one paid demo scene (T-09)"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "one guide change kept; cut short in round 2. The guide described the one scene, not the author: from a quiet train scene it learned \"a little flat\", and nothing about humor or banter. The evaluator also contradicted itself between retries. This led to testing guide changes on a different passage, and to SPEC v1.0's \"faults must recur; edits are small\". Source: docs/HANDOFF-2026-12-08.md.",
+        "source": "MUSE-15",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-15",
+        "title": "Practice on one passage (T-16)"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "test 1 passed (real vs plain Flash 15/16; real vs real 9/16), but it was too easy. Test 2 failed the first bar: real vs imitation 11/16 (69%, needed 80%); real vs real 12/16. Order decided 5 of 8 imitation pairs, and the fakes shared 9–26 word runs with the book. Not proof Flash cannot judge, but the user judges the final GOAL test instead (SPEC.md §13). 48 calls per test. Source: docs/HANDOFF-2026-12-08.md.",
+        "source": "MUSE-16",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-16",
+        "title": "Judge tests 1 and 2: can Flash judge?"
+      },
+      {
+        "date": "2026-12-08",
+        "text": "Superseded by SPEC v1.0 on 2026-12-08",
+        "source": "MUSE-1",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-1",
+        "title": "Prototype and judge tests (v0.1–v0.2)"
+      }
+    ],
+    "threads": [
+      {
+        "kind": "spike",
+        "text": "open spike: Can rules alone carry a style?",
+        "ref": "MUSE-28",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-28"
+      },
+      {
+        "kind": "spike",
+        "text": "open spike: How often does the evaluator agree with the user's stage 1 verdicts?",
+        "ref": "MUSE-33",
+        "url": "https://holonarchic.atlassian.net/browse/MUSE-33"
+      }
+    ]
+  },
+  "inputs": {
+    "manifest": "399cca6ae050a787",
+    "diagrams": {
+      "containers": "b07778bb02008321+36622c36202687dd",
+      "context": "fefdd5c7045d359f+5d4bd772148cef2c",
+      "data-model": "e6589fadd7653fb0+f96111ad0aa48222",
+      "sequence-automatic-training": "8b94fc19c06cc50d+466cae9ef010cef5",
+      "sequence-reader-continue": "a45958f1909d9c5c+f45fd13b44056d76",
+      "sequence-steered-training": "6c75000bdb0c49ac+bfa48e8489730894",
+      "state-round": "a94049b7904193ea+294b42d1a59ce1a6"
+    },
+    "health": "2026-12-19T14:59:05Z",
+    "tracker_fetched_at": "2026-12-12T13:03:11Z",
+    "tracker_max_updated": "2026-12-12T09:14:40.322000Z"
+  },
+  "health_refreshed_at": "2026-12-19T14:59:06Z"
+}

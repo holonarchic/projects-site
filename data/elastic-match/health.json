@@ -1,0 +1,621 @@
+{
+  "schema": "alignment.health/1",
+  "generated_at": "2026-12-19T14:59:05Z",
+  "services": {
+    "jira": {
+      "check": "status_page",
+      "target": "https://jira-software.status.atlassian.com",
+      "history": [
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 251,
+          "at": "2026-12-12T10:19:32Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 275,
+          "at": "2026-12-12T10:29:06Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 308,
+          "at": "2026-12-12T10:39:33Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 295,
+          "at": "2026-12-12T10:59:31Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 121,
+          "at": "2026-12-12T11:25:36Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 275,
+          "at": "2026-12-12T11:36:52Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 188,
+          "at": "2026-12-12T13:03:29Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 337,
+          "at": "2026-12-12T14:19:28Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 312,
+          "at": "2026-12-12T14:33:57Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 270,
+          "at": "2026-12-12T14:38:13Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 280,
+          "at": "2026-12-12T14:46:35Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 309,
+          "at": "2026-12-12T14:59:01Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 278,
+          "at": "2026-12-12T15:04:42Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 146,
+          "at": "2026-12-14T00:54:18Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 124,
+          "at": "2026-12-15T06:38:34Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 84,
+          "at": "2026-12-16T04:19:32Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 52,
+          "at": "2026-12-17T15:48:43Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 198,
+          "at": "2026-12-18T15:45:46Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 147,
+          "at": "2026-12-19T14:59:05Z"
+        }
+      ]
+    },
+    "github": {
+      "check": "status_page",
+      "target": "https://www.githubstatus.com",
+      "history": [
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 111,
+          "at": "2026-12-12T10:19:32Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 113,
+          "at": "2026-12-12T10:29:06Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 152,
+          "at": "2026-12-12T10:39:34Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 156,
+          "at": "2026-12-12T10:59:32Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 18,
+          "at": "2026-12-12T11:25:36Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 94,
+          "at": "2026-12-12T11:36:52Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 61,
+          "at": "2026-12-12T13:03:29Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 240,
+          "at": "2026-12-12T14:19:28Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 150,
+          "at": "2026-12-12T14:33:57Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 164,
+          "at": "2026-12-12T14:38:14Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 154,
+          "at": "2026-12-12T14:46:35Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 179,
+          "at": "2026-12-12T14:59:01Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 158,
+          "at": "2026-12-12T15:04:42Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 93,
+          "at": "2026-12-14T00:54:18Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 108,
+          "at": "2026-12-15T06:38:34Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 26,
+          "at": "2026-12-16T04:19:32Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 28,
+          "at": "2026-12-17T15:48:43Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 194,
+          "at": "2026-12-18T15:45:46Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 43,
+          "at": "2026-12-19T14:59:05Z"
+        }
+      ]
+    },
+    "greenhouse": {
+      "check": "url",
+      "target": "https://boards-api.greenhouse.io/v1/boards/greenhouse/jobs",
+      "history": [
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 68,
+          "at": "2026-12-12T10:19:32Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 277,
+          "at": "2026-12-12T10:29:06Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 218,
+          "at": "2026-12-12T10:39:34Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 67,
+          "at": "2026-12-12T10:59:32Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 97,
+          "at": "2026-12-12T11:25:36Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 73,
+          "at": "2026-12-12T11:36:52Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 157,
+          "at": "2026-12-12T13:03:29Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 126,
+          "at": "2026-12-12T14:19:28Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 120,
+          "at": "2026-12-12T14:33:57Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 142,
+          "at": "2026-12-12T14:38:14Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 162,
+          "at": "2026-12-12T14:46:35Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 330,
+          "at": "2026-12-12T14:59:02Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 125,
+          "at": "2026-12-12T15:04:42Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 163,
+          "at": "2026-12-14T00:54:18Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 136,
+          "at": "2026-12-15T06:38:34Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 59,
+          "at": "2026-12-16T04:19:32Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 54,
+          "at": "2026-12-17T15:48:43Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 185,
+          "at": "2026-12-18T15:45:47Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 129,
+          "at": "2026-12-19T14:59:05Z"
+        }
+      ]
+    },
+    "lever": {
+      "check": "url",
+      "target": "https://api.lever.co/v0/postings/lever?mode=json",
+      "history": [
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 266,
+          "at": "2026-12-12T10:19:33Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 412,
+          "at": "2026-12-12T10:29:07Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 306,
+          "at": "2026-12-12T10:39:34Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 259,
+          "at": "2026-12-12T10:59:32Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 272,
+          "at": "2026-12-12T11:25:36Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 248,
+          "at": "2026-12-12T11:36:52Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 842,
+          "at": "2026-12-12T13:03:30Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 357,
+          "at": "2026-12-12T14:19:29Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 533,
+          "at": "2026-12-12T14:33:58Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 352,
+          "at": "2026-12-12T14:38:14Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 345,
+          "at": "2026-12-12T14:46:36Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 529,
+          "at": "2026-12-12T14:59:02Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 520,
+          "at": "2026-12-12T15:04:42Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 240,
+          "at": "2026-12-14T00:54:18Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 756,
+          "at": "2026-12-15T06:38:35Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 1878,
+          "at": "2026-12-16T04:19:34Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 25,
+          "at": "2026-12-17T15:48:43Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 2955,
+          "at": "2026-12-18T15:45:49Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 327,
+          "at": "2026-12-19T14:59:05Z"
+        }
+      ]
+    },
+    "ashby": {
+      "check": "url",
+      "target": "https://api.ashbyhq.com/posting-api/job-board/ashby",
+      "history": [
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 82,
+          "at": "2026-12-12T10:19:33Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 92,
+          "at": "2026-12-12T10:29:07Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 88,
+          "at": "2026-12-12T10:39:34Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 227,
+          "at": "2026-12-12T10:59:32Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 73,
+          "at": "2026-12-12T11:25:36Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 84,
+          "at": "2026-12-12T11:36:52Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 188,
+          "at": "2026-12-12T13:03:31Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 173,
+          "at": "2026-12-12T14:19:29Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 208,
+          "at": "2026-12-12T14:33:58Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 201,
+          "at": "2026-12-12T14:38:14Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 184,
+          "at": "2026-12-12T14:46:36Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 199,
+          "at": "2026-12-12T14:59:02Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 207,
+          "at": "2026-12-12T15:04:43Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 107,
+          "at": "2026-12-14T00:54:19Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 107,
+          "at": "2026-12-15T06:38:35Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 50,
+          "at": "2026-12-16T04:19:34Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 54,
+          "at": "2026-12-17T15:48:43Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 119,
+          "at": "2026-12-18T15:45:50Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 200",
+          "ms": 44,
+          "at": "2026-12-19T14:59:05Z"
+        }
+      ]
+    },
+    "workday": {
+      "check": "none",
+      "history": [],
+      "note": "one host per employer board; no single endpoint to check"
+    },
+    "careers-pages": {
+      "check": "none",
+      "history": [],
+      "note": "many employer sites; checked per page during runs"
+    },
+    "typst": {
+      "check": "none",
+      "history": [],
+      "note": "local binary"
+    }
+  }
+}

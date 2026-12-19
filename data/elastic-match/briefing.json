@@ -1,0 +1,1152 @@
+{
+ "schema": "alignment.briefing/1",
+ "generated_at": "2026-12-12T15:04:43Z",
+ "project": {
+  "name": "Elastic Match",
+  "summary": "Elastic Match (Python package autojob) is a job-posting pipeline. It pulls postings from public job-board APIs and employer career pages, normalizes and dedupes them, tags and scores them for fit, and generates tailored application materials, with built-in experiments to measure which variants work.",
+  "status": "active",
+  "profile": "cli",
+  "traits": [
+   "persistent-data",
+   "entity-lifecycle"
+  ],
+  "standard": "1.2",
+  "tracker": {
+   "project": "ELM",
+   "url": "https://holonarchic.atlassian.net/jira/software/projects/ELM",
+   "fetched_at": "2026-12-12T14:19:23Z"
+  }
+ },
+ "commands": {
+  "install": "pip install -r requirements.txt",
+  "test": "python -m pytest",
+  "status": "python -m autojob.status",
+  "prune": "python -m autojob.prune",
+  "normalize": "python -m autojob.normalize",
+  "dedupe": "python -m autojob.dedupe",
+  "site": "python -m autojob.site"
+ },
+ "services": [
+  {
+   "id": "jira",
+   "kind": "tracker",
+   "purpose": "Specs and implementation history",
+   "provider": "Atlassian",
+   "product": null,
+   "links": {
+    "console": "https://holonarchic.atlassian.net/jira/software/projects/ELM"
+   },
+   "secret_ref": null,
+   "health": {
+    "state": "stable",
+    "detail": "5 of 5 checks ok (All Systems Operational, 147 ms)",
+    "last_at": "2026-12-19T14:59:05Z",
+    "recent": [
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "github",
+   "kind": "source-control",
+   "purpose": "Hosts the repo; its API also feeds the tracker-repos source and the profile README",
+   "provider": "GitHub",
+   "product": null,
+   "links": {
+    "console": "https://github.com/holonarchic/elastic-match"
+   },
+   "secret_ref": null,
+   "health": {
+    "state": "stable",
+    "detail": "5 of 5 checks ok (All Systems Operational, 43 ms)",
+    "last_at": "2026-12-19T14:59:05Z",
+    "recent": [
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "greenhouse",
+   "kind": "third-party-api",
+   "purpose": "Public job board API, fetched as a direct feed",
+   "provider": "Greenhouse",
+   "product": null,
+   "links": {},
+   "secret_ref": null,
+   "health": {
+    "state": "stable",
+    "detail": "5 of 5 checks ok (HTTP 200, 129 ms)",
+    "last_at": "2026-12-19T14:59:05Z",
+    "recent": [
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "lever",
+   "kind": "third-party-api",
+   "purpose": "Public postings API, fetched as a direct feed",
+   "provider": "Lever",
+   "product": null,
+   "links": {},
+   "secret_ref": null,
+   "health": {
+    "state": "stable",
+    "detail": "5 of 5 checks ok (HTTP 200, 327 ms)",
+    "last_at": "2026-12-19T14:59:05Z",
+    "recent": [
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "ashby",
+   "kind": "third-party-api",
+   "purpose": "Public job board API, fetched as a direct feed",
+   "provider": "Ashby",
+   "product": null,
+   "links": {},
+   "secret_ref": null,
+   "health": {
+    "state": "stable",
+    "detail": "5 of 5 checks ok (HTTP 200, 44 ms)",
+    "last_at": "2026-12-19T14:59:05Z",
+    "recent": [
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   }
+  },
+  {
+   "id": "workday",
+   "kind": "third-party-api",
+   "purpose": "Public CXS JSON API per employer board (decision 24)",
+   "provider": "Workday",
+   "product": null,
+   "links": {},
+   "secret_ref": null,
+   "health": {
+    "state": "none",
+    "detail": "not checked: one host per employer board; no single endpoint to check",
+    "last_at": null,
+    "recent": []
+   }
+  },
+  {
+   "id": "careers-pages",
+   "kind": "third-party-api",
+   "purpose": "Custom employer career pages watched by the careers source (decision 25)",
+   "provider": null,
+   "product": null,
+   "links": {},
+   "secret_ref": null,
+   "health": {
+    "state": "none",
+    "detail": "not checked: many employer sites; checked per page during runs",
+    "last_at": null,
+    "recent": []
+   }
+  },
+  {
+   "id": "typst",
+   "kind": "local-tool",
+   "purpose": "Renders tailored resume PDFs",
+   "provider": null,
+   "product": null,
+   "links": {},
+   "secret_ref": null,
+   "health": {
+    "state": "none",
+    "detail": "not checked: local binary",
+    "last_at": null,
+    "recent": []
+   }
+  }
+ ],
+ "audit": {
+  "counts": {
+   "pass": 12,
+   "pending": 5
+  },
+  "items": [
+   {
+    "num": 1,
+    "name": "Manifest valid",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "num": 2,
+    "name": "README front door",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "num": 3,
+    "name": "Services well-formed",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "num": 4,
+    "name": "No secrets",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "num": 5,
+    "name": "Required diagrams present",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "num": 6,
+    "name": "Diagram status",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "num": 7,
+    "name": "Diagram currency",
+    "status": "pass",
+    "detail": "✅ context: current as of 76e30d1"
+   },
+   {
+    "num": 8,
+    "name": "Services depicted",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "num": 9,
+    "name": "Jira reachable",
+    "status": "pending",
+    "detail": "check through the tracker connector"
+   },
+   {
+    "num": 10,
+    "name": "Epic template",
+    "status": "pending",
+    "detail": "check through the tracker connector"
+   },
+   {
+    "num": 11,
+    "name": "Hierarchy",
+    "status": "pending",
+    "detail": "check through the tracker connector"
+   },
+   {
+    "num": 12,
+    "name": "Implementation record",
+    "status": "pending",
+    "detail": "check through the tracker connector"
+   },
+   {
+    "num": 13,
+    "name": "Exemption reasons",
+    "status": "pass",
+    "detail": "no exemptions declared"
+   },
+   {
+    "num": 14,
+    "name": "Project summary",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "num": 15,
+    "name": "Health declared",
+    "status": "pass",
+    "detail": ""
+   },
+   {
+    "num": 16,
+    "name": "Services stable",
+    "status": "pass",
+    "detail": "✅ jira: 5 of 5 checks ok (All Systems Operational, 278 ms)"
+   },
+   {
+    "num": 17,
+    "name": "Milestones",
+    "status": "pending",
+    "detail": "check through the tracker connector"
+   }
+  ]
+ },
+ "model": {
+  "diagrams": [
+   {
+    "id": "components",
+    "state": "current",
+    "drawn_at": "76e30d1eabe8d7b5ed0d345846c1db8d75cdf02e",
+    "depicts": [],
+    "required": false,
+    "note": null,
+    "source": "docs/diagrams/components.d2",
+    "svg": "docs/diagrams/components.svg",
+    "progress": {
+     "sourcing.registry": {
+      "state": "done",
+      "items": [
+       "ELM-13"
+      ],
+      "unknown": []
+     },
+     "sourcing.fetch": {
+      "state": "doing",
+      "items": [
+       "ELM-12",
+       "ELM-15",
+       "ELM-17",
+       "ELM-22",
+       "ELM-23",
+       "ELM-24",
+       "ELM-25"
+      ],
+      "unknown": []
+     },
+     "sourcing.extract": {
+      "state": "blocked",
+      "items": [
+       "ELM-18"
+      ],
+      "unknown": []
+     },
+     "sourcing.normalize": {
+      "state": "done",
+      "items": [
+       "ELM-14"
+      ],
+      "unknown": []
+     },
+     "sourcing.dedupe": {
+      "state": "done",
+      "items": [
+       "ELM-14"
+      ],
+      "unknown": []
+     },
+     "matching.tag": {
+      "state": "doing",
+      "items": [
+       "ELM-27",
+       "ELM-29"
+      ],
+      "unknown": []
+     },
+     "matching.rank": {
+      "state": "doing",
+      "items": [
+       "ELM-27",
+       "ELM-28",
+       "ELM-30"
+      ],
+      "unknown": []
+     },
+     "applying.apply": {
+      "state": "doing",
+      "items": [
+       "ELM-33",
+       "ELM-35",
+       "ELM-36",
+       "ELM-37"
+      ],
+      "unknown": []
+     },
+     "applying.resume": {
+      "state": "doing",
+      "items": [
+       "ELM-9",
+       "ELM-32",
+       "ELM-34"
+      ],
+      "unknown": []
+     },
+     "experiments.hyp": {
+      "state": "doing",
+      "items": [
+       "ELM-38",
+       "ELM-39",
+       "ELM-40",
+       "ELM-41",
+       "ELM-42"
+      ],
+      "unknown": []
+     },
+     "brand.core": {
+      "state": "doing",
+      "items": [
+       "ELM-3",
+       "ELM-7",
+       "ELM-8"
+      ],
+      "unknown": []
+     },
+     "brand.presence": {
+      "state": "doing",
+      "items": [
+       "ELM-44",
+       "ELM-45",
+       "ELM-47",
+       "ELM-48"
+      ],
+      "unknown": []
+     },
+     "brand.drift": {
+      "state": "doing",
+      "items": [
+       "ELM-46",
+       "ELM-49"
+      ],
+      "unknown": []
+     },
+     "telemetry.runs": {
+      "state": "done",
+      "items": [
+       "ELM-11"
+      ],
+      "unknown": []
+     },
+     "telemetry.prune": {
+      "state": "done",
+      "items": [
+       "ELM-14"
+      ],
+      "unknown": []
+     },
+     "analysis.status": {
+      "state": "done",
+      "items": [
+       "ELM-14"
+      ],
+      "unknown": []
+     }
+    }
+   },
+   {
+    "id": "containers",
+    "state": "current",
+    "drawn_at": "76e30d1eabe8d7b5ed0d345846c1db8d75cdf02e",
+    "depicts": [
+     "greenhouse",
+     "lever",
+     "ashby",
+     "workday",
+     "careers-pages",
+     "github",
+     "typst"
+    ],
+    "required": false,
+    "note": null,
+    "source": "docs/diagrams/containers.d2",
+    "svg": "docs/diagrams/containers.svg"
+   },
+   {
+    "id": "context",
+    "state": "current",
+    "drawn_at": "76e30d1eabe8d7b5ed0d345846c1db8d75cdf02e",
+    "depicts": [
+     "github",
+     "greenhouse",
+     "lever",
+     "ashby",
+     "workday",
+     "careers-pages",
+     "typst",
+     "jira"
+    ],
+    "required": true,
+    "note": null,
+    "source": "docs/diagrams/context.d2",
+    "svg": "docs/diagrams/context.svg"
+   },
+   {
+    "id": "data-model",
+    "state": "current",
+    "drawn_at": "76e30d1eabe8d7b5ed0d345846c1db8d75cdf02e",
+    "depicts": [],
+    "required": true,
+    "note": null,
+    "source": "docs/diagrams/data-model.d2",
+    "svg": "docs/diagrams/data-model.svg"
+   },
+   {
+    "id": "state-post",
+    "state": "current",
+    "drawn_at": "76e30d1eabe8d7b5ed0d345846c1db8d75cdf02e",
+    "depicts": [],
+    "required": true,
+    "note": null,
+    "source": "docs/diagrams/state-post.d2",
+    "svg": "docs/diagrams/state-post.svg"
+   }
+  ]
+ },
+ "track": {
+  "has_tracker": true,
+  "epics": [
+   {
+    "id": "ELM-1",
+    "type": "epic",
+    "title": "M0 Housekeeping",
+    "status": "doing",
+    "status_name": "In Progress",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-1",
+    "updated": "2026-12-12T05:26:47.616-0500",
+    "resolved": null,
+    "blocked": false,
+    "milestones": [
+     "Dec 2026"
+    ],
+    "labels": [],
+    "counts": {
+     "todo": 3,
+     "doing": 0,
+     "done": 1
+    }
+   },
+   {
+    "id": "ELM-6",
+    "type": "epic",
+    "title": "M1 Brand source of truth v1",
+    "status": "doing",
+    "status_name": "In Progress",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-6",
+    "updated": "2026-12-12T05:26:52.373-0500",
+    "resolved": null,
+    "blocked": false,
+    "milestones": [
+     "Dec 2026"
+    ],
+    "labels": [],
+    "counts": {
+     "todo": 2,
+     "doing": 0,
+     "done": 1
+    }
+   },
+   {
+    "id": "ELM-10",
+    "type": "epic",
+    "title": "M2 Ingest core",
+    "status": "doing",
+    "status_name": "In Progress",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-10",
+    "updated": "2026-12-12T05:27:23.915-0500",
+    "resolved": null,
+    "blocked": false,
+    "milestones": [
+     "Dec 2026"
+    ],
+    "labels": [],
+    "counts": {
+     "todo": 3,
+     "doing": 0,
+     "done": 6
+    }
+   },
+   {
+    "id": "ELM-20",
+    "type": "epic",
+    "title": "M3 Workday and careers watcher",
+    "status": "doing",
+    "status_name": "In Progress",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-20",
+    "updated": "2026-12-12T05:27:32.431-0500",
+    "resolved": null,
+    "blocked": false,
+    "milestones": [
+     "Jan 2027"
+    ],
+    "labels": [],
+    "counts": {
+     "todo": 2,
+     "doing": 0,
+     "done": 3
+    }
+   },
+   {
+    "id": "ELM-26",
+    "type": "epic",
+    "title": "M4 Tagging and fit scoring",
+    "status": "doing",
+    "status_name": "In Progress",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-26",
+    "updated": "2026-12-12T05:28:06.097-0500",
+    "resolved": null,
+    "blocked": false,
+    "milestones": [
+     "Feb-Mar 2027"
+    ],
+    "labels": [],
+    "counts": {
+     "todo": 3,
+     "doing": 0,
+     "done": 1
+    }
+   },
+   {
+    "id": "ELM-31",
+    "type": "epic",
+    "title": "M5 Apply queue and tracking",
+    "status": "doing",
+    "status_name": "In Progress",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-31",
+    "updated": "2026-12-12T05:28:13.708-0500",
+    "resolved": null,
+    "blocked": false,
+    "milestones": [
+     "Feb-Mar 2027"
+    ],
+    "labels": [],
+    "counts": {
+     "todo": 4,
+     "doing": 0,
+     "done": 2
+    }
+   },
+   {
+    "id": "ELM-38",
+    "type": "epic",
+    "title": "M6 Experiments v1",
+    "status": "doing",
+    "status_name": "In Progress",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-38",
+    "updated": "2026-12-12T05:39:43.698-0500",
+    "resolved": null,
+    "blocked": false,
+    "milestones": [
+     "Pilot"
+    ],
+    "labels": [],
+    "counts": {
+     "todo": 3,
+     "doing": 0,
+     "done": 1
+    }
+   },
+   {
+    "id": "ELM-43",
+    "type": "epic",
+    "title": "M7 New portfolio and brand sync",
+    "status": "doing",
+    "status_name": "In Progress",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-43",
+    "updated": "2026-12-12T05:28:27.996-0500",
+    "resolved": null,
+    "blocked": false,
+    "milestones": [
+     "Pilot"
+    ],
+    "labels": [],
+    "counts": {
+     "todo": 3,
+     "doing": 0,
+     "done": 3
+    }
+   },
+   {
+    "id": "ELM-50",
+    "type": "epic",
+    "title": "M8 Full run",
+    "status": "todo",
+    "status_name": "To Do",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-50",
+    "updated": "2026-12-12T05:39:21.085-0500",
+    "resolved": null,
+    "blocked": false,
+    "milestones": [
+     "Full run"
+    ],
+    "labels": [],
+    "counts": {
+     "todo": 0,
+     "doing": 0,
+     "done": 0
+    }
+   },
+   {
+    "id": "ELM-51",
+    "type": "epic",
+    "title": "Adopt the Project Alignment Standard",
+    "status": "done",
+    "status_name": "Done",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-51",
+    "updated": "2026-12-12T05:28:34.814-0500",
+    "resolved": "2026-12-12T05:28:34.805-0500",
+    "blocked": false,
+    "milestones": [
+     "Dec 2026"
+    ],
+    "labels": [],
+    "counts": {
+     "todo": 0,
+     "doing": 0,
+     "done": 3
+    }
+   }
+  ],
+  "roadmap": [
+   {
+    "name": "Dec 2026",
+    "due": "2026-12-31",
+    "released": false,
+    "url": "https://holonarchic.atlassian.net/projects/ELM/versions/10001",
+    "epics": [
+     "ELM-1",
+     "ELM-6",
+     "ELM-10",
+     "ELM-51"
+    ],
+    "counts": {
+     "todo": 8,
+     "doing": 0,
+     "done": 11
+    }
+   },
+   {
+    "name": "Jan 2027",
+    "due": "2027-01-31",
+    "released": false,
+    "url": "https://holonarchic.atlassian.net/projects/ELM/versions/10002",
+    "epics": [
+     "ELM-20"
+    ],
+    "counts": {
+     "todo": 2,
+     "doing": 0,
+     "done": 3
+    }
+   },
+   {
+    "name": "Feb-Mar 2027",
+    "due": "2027-03-31",
+    "released": false,
+    "url": "https://holonarchic.atlassian.net/projects/ELM/versions/10003",
+    "epics": [
+     "ELM-26",
+     "ELM-31"
+    ],
+    "counts": {
+     "todo": 7,
+     "doing": 0,
+     "done": 3
+    }
+   },
+   {
+    "name": "Pilot",
+    "due": "2027-05-31",
+    "released": false,
+    "url": "https://holonarchic.atlassian.net/projects/ELM/versions/10004",
+    "epics": [
+     "ELM-38",
+     "ELM-43"
+    ],
+    "counts": {
+     "todo": 6,
+     "doing": 0,
+     "done": 4
+    }
+   },
+   {
+    "name": "Full run",
+    "due": "2027-09-01",
+    "released": false,
+    "url": "https://holonarchic.atlassian.net/projects/ELM/versions/10005",
+    "epics": [
+     "ELM-50"
+    ],
+    "counts": {
+     "todo": 0,
+     "doing": 0,
+     "done": 0
+    }
+   }
+  ],
+  "unscheduled": []
+ },
+ "plan": {
+  "doing": [],
+  "recently_done": [
+   {
+    "id": "ELM-54",
+    "type": "task",
+    "title": "Create the Elastic Match (ELM) Jira project and backfill it",
+    "status": "done",
+    "status_name": "Done",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-54",
+    "updated": "2026-12-12T05:28:34.294-0500",
+    "resolved": "2026-12-12T05:28:34.278-0500",
+    "blocked": false
+   },
+   {
+    "id": "ELM-53",
+    "type": "task",
+    "title": "Draw the context, data-model and post lifecycle diagrams",
+    "status": "done",
+    "status_name": "Done",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-53",
+    "updated": "2026-12-12T05:28:32.539-0500",
+    "resolved": "2026-12-12T05:28:32.516-0500",
+    "blocked": false
+   },
+   {
+    "id": "ELM-52",
+    "type": "task",
+    "title": "Add the manifest, README links and diagram placeholders",
+    "status": "done",
+    "status_name": "Done",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-52",
+    "updated": "2026-12-12T05:28:30.943-0500",
+    "resolved": "2026-12-12T05:28:30.937-0500",
+    "blocked": false
+   },
+   {
+    "id": "ELM-46",
+    "type": "task",
+    "title": "Drift checker",
+    "status": "done",
+    "status_name": "Done",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-46",
+    "updated": "2026-12-12T05:28:25.131-0500",
+    "resolved": "2026-12-12T05:28:25.114-0500",
+    "blocked": false
+   },
+   {
+    "id": "ELM-45",
+    "type": "task",
+    "title": "Profile generators with brand_changes",
+    "status": "done",
+    "status_name": "Done",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-45",
+    "updated": "2026-12-12T05:28:23.328-0500",
+    "resolved": "2026-12-12T05:28:23.323-0500",
+    "blocked": false
+   },
+   {
+    "id": "ELM-44",
+    "type": "task",
+    "title": "Static portfolio generator",
+    "status": "done",
+    "status_name": "Done",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-44",
+    "updated": "2026-12-12T05:28:21.659-0500",
+    "resolved": "2026-12-12T05:28:21.635-0500",
+    "blocked": false
+   },
+   {
+    "id": "ELM-39",
+    "type": "task",
+    "title": "Hypotheses table, arm column and arm stats",
+    "status": "done",
+    "status_name": "Done",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-39",
+    "updated": "2026-12-12T05:28:16.045-0500",
+    "resolved": "2026-12-12T05:28:16.022-0500",
+    "blocked": false
+   },
+   {
+    "id": "ELM-33",
+    "type": "task",
+    "title": "Application queue, submit, outcomes and funnel report",
+    "status": "done",
+    "status_name": "Done",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-33",
+    "updated": "2026-12-12T05:28:09.829-0500",
+    "resolved": "2026-12-12T05:28:09.823-0500",
+    "blocked": false
+   },
+   {
+    "id": "ELM-32",
+    "type": "task",
+    "title": "Resume engine and resume-tailor",
+    "status": "done",
+    "status_name": "Done",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-32",
+    "updated": "2026-12-12T05:28:08.258-0500",
+    "resolved": "2026-12-12T05:28:08.253-0500",
+    "blocked": false
+   },
+   {
+    "id": "ELM-27",
+    "type": "task",
+    "title": "Rule tags, hard filter, rule score and LLM rank hand-off",
+    "status": "done",
+    "status_name": "Done",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-27",
+    "updated": "2026-12-12T05:28:02.940-0500",
+    "resolved": "2026-12-12T05:28:02.934-0500",
+    "blocked": false
+   }
+  ],
+  "recently_done_days": 14,
+  "next": [
+   {
+    "id": "ELM-3",
+    "type": "task",
+    "title": "Answer open questions Q1-Q3",
+    "status": "todo",
+    "status_name": "To Do",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-3",
+    "updated": "2026-12-12T05:26:44.982-0500",
+    "resolved": null,
+    "blocked": false
+   },
+   {
+    "id": "ELM-4",
+    "type": "task",
+    "title": "Hide template achievements on the old portfolio",
+    "status": "todo",
+    "status_name": "To Do",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-4",
+    "updated": "2026-12-12T05:26:45.825-0500",
+    "resolved": null,
+    "blocked": false
+   },
+   {
+    "id": "ELM-5",
+    "type": "task",
+    "title": "Decide whether a public resume PDF is published",
+    "status": "todo",
+    "status_name": "To Do",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-5",
+    "updated": "2026-12-12T05:26:46.779-0500",
+    "resolved": null,
+    "blocked": false
+   },
+   {
+    "id": "ELM-8",
+    "type": "task",
+    "title": "Draft and approve brand.yaml",
+    "status": "todo",
+    "status_name": "To Do",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-8",
+    "updated": "2026-12-12T05:26:50.600-0500",
+    "resolved": null,
+    "blocked": false
+   },
+   {
+    "id": "ELM-9",
+    "type": "task",
+    "title": "Generate resume v11 from brand.yaml",
+    "status": "todo",
+    "status_name": "To Do",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-9",
+    "updated": "2026-12-12T05:26:51.572-0500",
+    "resolved": null,
+    "blocked": false
+   }
+  ],
+  "commits": [
+   {
+    "sha": "bd94524",
+    "date": "2026-12-12",
+    "subject": "Colour the full-roster diagram by Jira progress"
+   },
+   {
+    "sha": "0ba0cc1",
+    "date": "2026-12-12",
+    "subject": "Bring the diagrams up to the quality checklist"
+   },
+   {
+    "sha": "56ec149",
+    "date": "2026-12-12",
+    "subject": "Make the diagrams compact"
+   },
+   {
+    "sha": "76e30d1",
+    "date": "2026-12-12",
+    "subject": "Rewrite diagram labels in plain language"
+   },
+   {
+    "sha": "175b2dd",
+    "date": "2026-12-12",
+    "subject": "Merge pull request #3 from holonarchic/claude/project-thread-93nhbo"
+   },
+   {
+    "sha": "45837da",
+    "date": "2026-12-12",
+    "subject": "Give the actor icon a fixed size so it isn't squished"
+   },
+   {
+    "sha": "2cd90c9",
+    "date": "2026-12-12",
+    "subject": "Merge pull request #2 from holonarchic/claude/project-thread-93nhbo"
+   },
+   {
+    "sha": "239eab3",
+    "date": "2026-12-12",
+    "subject": "Expand the components diagram to the full roster"
+   }
+  ],
+  "decisions": [
+   {
+    "date": "2026-12-12",
+    "text": "Profile cli with traits persistent-data and entity-lifecycle, inferred from the repo.",
+    "source": "ELM-51",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-51",
+    "title": "Adopt the Project Alignment Standard"
+   },
+   {
+    "date": "2026-12-12",
+    "text": "Briefing stored in the shared holonarchic/projects repo.",
+    "source": "ELM-51",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-51",
+    "title": "Adopt the Project Alignment Standard"
+   },
+   {
+    "date": "2026-12-12",
+    "text": "all five probes passed (spikes/sources.md). Wellfound, Built In, HN and JobFairr can be fetched in code; HiringCafe is browser-only and waits on browser fetching (decision 9). Each decision 7 verdict waits on the owner.",
+    "source": "ELM-16",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-16",
+    "title": "Probe Wellfound, Built In, HN Who is hiring, JobFairr and HiringCafe"
+   },
+   {
+    "date": "2026-12-12",
+    "text": "passed. The public CXS JSON API works; a live check of 28 boards kept 41 posts. Recorded as decision 24.",
+    "source": "ELM-21",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-21",
+    "title": "Probe Workday's CXS API"
+   },
+   {
+    "date": "2026-12-09",
+    "text": "Workday fetched through its public CXS JSON API, about 30 minutes in the background (decision 24).",
+    "source": "ELM-20",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-20",
+    "title": "M3 Workday and careers watcher"
+   },
+   {
+    "date": "2026-12-09",
+    "text": "Custom career pages watched by the careers source; blocked pages parked for the owner (decision 25).",
+    "source": "ELM-20",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-20",
+    "title": "M3 Workday and careers watcher"
+   },
+   {
+    "date": "2026-12-09",
+    "text": "careerindex is a parts donor; its resume engine and tracker are ported into Python modules (decision 23).",
+    "source": "ELM-31",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-31",
+    "title": "M5 Apply queue and tracking"
+   },
+   {
+    "date": "2026-12-09",
+    "text": "Presence is review-only; the owner applies by hand (decision 26).",
+    "source": "ELM-43",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-43",
+    "title": "M7 New portfolio and brand sync"
+   },
+   {
+    "date": "2026-12-09",
+    "text": "The portfolio is a static site generated from brand.yaml; deploys are owner-approved copies (decision 27).",
+    "source": "ELM-43",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-43",
+    "title": "M7 New portfolio and brand sync"
+   },
+   {
+    "date": "2026-12-01",
+    "text": "Randomize per application, stratified by role family and seniority gap, with the assignment recorded at queue time (spec §5.3).",
+    "source": "ELM-38",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-38",
+    "title": "M6 Experiments v1"
+   },
+   {
+    "date": "2026-12-01",
+    "text": "Report Beta-Binomial posteriors and 95% intervals per arm; no verdict before n = 30 per arm (spec §5.3).",
+    "source": "ELM-38",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-38",
+    "title": "M6 Experiments v1"
+   },
+   {
+    "date": "2026-12-01",
+    "text": "Experiments test a few large-effect hypotheses and report Beta-Binomial posteriors. A winner needs P > 0.95 and n met (spec §5.3).",
+    "source": "ELM-50",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-50",
+    "title": "M8 Full run"
+   },
+   {
+    "date": "2026-11-22",
+    "text": "Raw brand material lives in references/ and is never published (decision 3).",
+    "source": "ELM-1",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-1",
+    "title": "M0 Housekeeping"
+   },
+   {
+    "date": "2026-11-22",
+    "text": "Brand material reaches the pipeline only as compact generated artifacts (decision 15).",
+    "source": "ELM-6",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-6",
+    "title": "M1 Brand source of truth v1"
+   },
+   {
+    "date": "2026-11-22",
+    "text": "Acquisition is code first, browser last (decision 1).",
+    "source": "ELM-10",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-10",
+    "title": "M2 Ingest core"
+   },
+   {
+    "date": "2026-11-22",
+    "text": "Storage is SQLite (decision 2).",
+    "source": "ELM-10",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-10",
+    "title": "M2 Ingest core"
+   },
+   {
+    "date": "2026-11-22",
+    "text": "Matching hard-filters in code, gives an LLM read only to posts that pass, and ranks without dropping (decision 20).",
+    "source": "ELM-26",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-26",
+    "title": "M4 Tagging and fit scoring"
+   },
+   {
+    "date": "2026-11-22",
+    "text": "Context-free work runs in subagents on small models (decision 10).",
+    "source": "ELM-26",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-26",
+    "title": "M4 Tagging and fit scoring"
+   },
+   {
+    "date": "2026-11-21",
+    "text": "Filter at fetch; seniority and fit are tags (decision 8).",
+    "source": "ELM-10",
+    "url": "https://holonarchic.atlassian.net/browse/ELM-10",
+    "title": "M2 Ingest core"
+   }
+  ],
+  "threads": []
+ },
+ "inputs": {
+  "manifest": "a4c0bac9aa8acc67",
+  "diagrams": {
+   "components": "da6d79fccd27b35c+7eb56faf6fc4fe80",
+   "containers": "ea0fd599ddffaf39+72f9ce18256dc275",
+   "context": "b9508a8f126f1a74+d70b3b379155c6e1",
+   "data-model": "e1128f9b4b09fb0e+291cde4372f124da",
+   "state-post": "3ab4bb190ffe025b+5e64d18967748d84"
+  },
+  "health": "2026-12-19T14:59:05Z",
+  "tracker_fetched_at": "2026-12-12T14:19:23Z",
+  "tracker_max_updated": "2026-12-12T10:39:43.698000Z"
+ },
+ "health_refreshed_at": "2026-12-19T14:59:05Z"
+}

@@ -1,0 +1,91 @@
+{
+ "schema": "alignment.site/1",
+ "built_at": "2026-12-19T14:59:20Z",
+ "commit": null,
+ "repo": null,
+ "projects": [
+  {
+   "slug": "elastic-match",
+   "files": [
+    "briefing.json",
+    "health.json"
+   ],
+   "diagrams": [
+    {
+     "id": "components",
+     "w": 2109,
+     "h": 3068
+    },
+    {
+     "id": "containers",
+     "w": 1912,
+     "h": 1363
+    },
+    {
+     "id": "context",
+     "w": 1393,
+     "h": 1003
+    },
+    {
+     "id": "data-model",
+     "w": 2914,
+     "h": 1392
+    },
+    {
+     "id": "state-post",
+     "w": 1186,
+     "h": 1301
+    }
+   ],
+   "updated": "2026-12-19T14:59:06Z"
+  },
+  {
+   "slug": "mechanical-muse",
+   "files": [
+    "briefing.json",
+    "health.json",
+    "tracker.json",
+    "BRIEFING.md",
+    "briefing.html"
+   ],
+   "diagrams": [
+    {
+     "id": "containers",
+     "w": 1336,
+     "h": 2227
+    },
+    {
+     "id": "context",
+     "w": 1771,
+     "h": 559
+    },
+    {
+     "id": "data-model",
+     "w": 1699,
+     "h": 1972
+    },
+    {
+     "id": "sequence-automatic-training",
+     "w": 1693,
+     "h": 1981
+    },
+    {
+     "id": "sequence-reader-continue",
+     "w": 1693,
+     "h": 2067
+    },
+    {
+     "id": "sequence-steered-training",
+     "w": 1767,
+     "h": 1950
+    },
+    {
+     "id": "state-round",
+     "w": 1259,
+     "h": 1585
+    }
+   ],
+   "updated": "2026-12-19T14:59:06Z"
+  }
+ ]
+}

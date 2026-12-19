@@ -1,0 +1,219 @@
+{
+  "schema": "alignment.health/1",
+  "generated_at": "2026-12-19T14:59:05Z",
+  "services": {
+    "jira": {
+      "check": "status_page",
+      "target": "https://jira-software.status.atlassian.com",
+      "history": [
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 156,
+          "at": "2026-12-12T09:11:55Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 156,
+          "at": "2026-12-12T09:16:14Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 225,
+          "at": "2026-12-12T11:25:18Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 28,
+          "at": "2026-12-12T11:25:36Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 264,
+          "at": "2026-12-12T13:03:20Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 65,
+          "at": "2026-12-14T00:54:19Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 93,
+          "at": "2026-12-15T06:38:35Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 52,
+          "at": "2026-12-16T04:19:34Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 30,
+          "at": "2026-12-17T15:48:43Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 71,
+          "at": "2026-12-18T15:45:50Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 84,
+          "at": "2026-12-19T14:59:05Z"
+        }
+      ]
+    },
+    "github": {
+      "check": "status_page",
+      "target": "https://www.githubstatus.com",
+      "history": [
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 93,
+          "at": "2026-12-12T09:11:55Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 93,
+          "at": "2026-12-12T09:16:14Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 76,
+          "at": "2026-12-12T11:25:18Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 14,
+          "at": "2026-12-12T11:25:36Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 110,
+          "at": "2026-12-12T13:03:20Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 96,
+          "at": "2026-12-14T00:54:19Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 102,
+          "at": "2026-12-15T06:38:35Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 27,
+          "at": "2026-12-16T04:19:34Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 26,
+          "at": "2026-12-17T15:48:43Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 115,
+          "at": "2026-12-18T15:45:50Z"
+        },
+        {
+          "result": "ok",
+          "detail": "All Systems Operational",
+          "ms": 88,
+          "at": "2026-12-19T14:59:05Z"
+        }
+      ]
+    },
+    "deepseek": {
+      "check": "url",
+      "target": "https://api.deepseek.com/models",
+      "history": [
+        {
+          "result": "ok",
+          "detail": "HTTP 401",
+          "ms": 375,
+          "at": "2026-12-12T09:11:55Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 401",
+          "ms": 421,
+          "at": "2026-12-12T09:16:15Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 401",
+          "ms": 421,
+          "at": "2026-12-12T11:25:37Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 401",
+          "ms": 406,
+          "at": "2026-12-12T13:03:20Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 401",
+          "ms": 471,
+          "at": "2026-12-14T00:54:19Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 401",
+          "ms": 569,
+          "at": "2026-12-15T06:38:35Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 401",
+          "ms": 265,
+          "at": "2026-12-16T04:19:34Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 401",
+          "ms": 289,
+          "at": "2026-12-17T15:48:43Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 401",
+          "ms": 424,
+          "at": "2026-12-18T15:45:50Z"
+        },
+        {
+          "result": "ok",
+          "detail": "HTTP 401",
+          "ms": 399,
+          "at": "2026-12-19T14:59:06Z"
+        }
+      ],
+      "expect": [
+        401
+      ]
+    }
+  }
+}
